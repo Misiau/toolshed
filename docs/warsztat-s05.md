@@ -30,12 +30,12 @@ Klucz nigdy nie trafia do pliku w repozytorium, do PR ani na czat.
 | `AgentLoop.cs` | **TODO 1-3**: definicje narzędzi, wykonanie wywołania, sama pętla |
 | `Program.cs` | składa całość: AGENTS.md do instrukcji systemowych, narzędzia, limity, wydruk śladu |
 
-## Zadanie 1: pętla (#A, ok. 45-60 min)
+## Zadanie 1: pętla (#17, ok. 45-60 min)
 Zrób TODO 1, 2 i 3 w `AgentLoop.cs`, aż `dotnet test tests/ToolShed.Agent.Tests` będzie cały zielony. Wskazówki są w komentarzach przy każdym TODO.
 - Codex albo OpenCode wolno użyć. Po wszystkim **wyjaśnij w opisie PR każdy TODO jednym zdaniem**, własnymi słowami.
 - **Ścieżka bez C#:** poproś agenta o TODO 1-3. W PR opisz krok po kroku jeden zapisany przebieg (zadanie 2, `--save-trace`): kto co wysłał i dlaczego.
 
-## Zadanie 2: na żywo z Gemini (#B, ok. 20 min)
+## Zadanie 2: na żywo z Gemini (#18, ok. 20 min)
 ```powershell
 dotnet run --project src/ToolShed.Agent -- "Jakie masz narzędzia?"
 dotnet run --project src/ToolShed.Agent -- --save-trace "Ile zapłaci Anna (klient 1) za namiot (sprzęt 8) od soboty 5.12 do niedzieli 6.12.2026? Sprawdź z regulaminem, czy cena jest poprawna."
@@ -51,7 +51,7 @@ Przy drugim pytaniu porównaj wynik `get_quote` z tym, co wynika z `docs/regulam
 
 To samo pytanie zadaj w **Codex albo OpenCode**. Ile kroków, jakie narzędzia, czym różni się odpowiedź?
 
-## Zadanie 3: Twoje narzędzie (#C, ok. 30 min)
+## Zadanie 3: Twoje narzędzie (#19, ok. 30 min)
 Dodaj nową klasę `ITool`, na przykład:
 - `check_availability`: korzysta z `AvailabilityService`;
 - `search_text`: szuka tekstu w plikach repo.
@@ -59,7 +59,7 @@ Dodaj nową klasę `ITool`, na przykład:
 Najważniejsze są `Name`, `Description` i `Parameters`, bo tylko to widzi model. Dopisz test z `FakeModel`. Sprawdź na żywo, czy model sięga po narzędzie **sam**, bez wskazania.
 - **Ścieżka bez C#:** zaprojektuj narzędzie w Markdown: nazwa, opis dla modelu i JSON Schema argumentów. Do tego trzy pytania, przy których model powinien go użyć, i jedno, przy którym nie powinien.
 
-## Bonus: subagent od środka (#D)
+## Bonus: subagent od środka (#20)
 Napisz narzędzie `delegate`, które uruchamia **drugą** `AgentLoop` z czystą historią i tylko narzędziami do czytania. Główna pętla dostaje z powrotem wyłącznie odpowiedź subagenta. Porównaj tokeny głównej pętli z subagentem i bez niego. Tak działają subagenci w Codex, OpenCode i Claude Code.
 
 ## Oddajesz
