@@ -1,6 +1,7 @@
 # ToolShed: instrukcje dla agentów
 
 Wypożyczalnia sprzętu. Biblioteka .NET 8 (`src/ToolShed`) i testy xUnit (`tests/ToolShed.Tests`).
+Własna pętla agenta (S05): `src/ToolShed.Agent` + `tests/ToolShed.Agent.Tests` (testy z atrapą modelu, bez sieci). Klucz Gemini tylko w zmiennej `GEMINI_API_KEY`, nigdy w plikach.
 Mapa kodu: `docs/architektura.md`. Reguły biznesowe RENT-xx: `docs/regulamin.md` (źródło prawdy).
 
 ## Polecenia
