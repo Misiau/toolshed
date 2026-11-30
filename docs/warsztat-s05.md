@@ -2,7 +2,7 @@
 
 Na spotkaniu S05 przeszliśmy przez pętlę agenta od środka: model, narzędzia, historia, limity. Teraz Twoja kolej. W `src/ToolShed.Agent` jest szkielet w C# (ok. 100 linii do napisania), a w `tests/ToolShed.Agent.Tests` testy z **atrapą modelu**. Działają bez klucza i bez internetu.
 
-Nie było Cię na spotkaniu? Zacznij od przypiętego issue „S05 · Start tutaj”.
+Nie było Cię na spotkaniu? Zacznij od przypiętego issue **#22** („S05 · Start tutaj”).
 
 ## Przed startem
 ```powershell
