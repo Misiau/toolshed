@@ -1,22 +1,26 @@
 ---
 name: testy-xunit
-description: TODO (Twoje zadanie na warsztacie). Opisz jednym, dwoma zdaniami, KIEDY agent ma użyć tego skilla. Bez opisu skill nie jest widoczny dla modelu.
+description: Uzyj tego skilla, gdy dodajesz lub przeglądasz testy xUnit w ToolShed.
 ---
 
 # Testy xUnit dla reguły biznesowej
 
-<!--
-Ćwiczenie: uzupełnij ten skill tak, żeby agent dopisał testy do `src/ToolShed/LateFee.cs` (reguła RENT-20).
-Podpowiedzi, co tu wpisać:
-- skąd agent bierze przypadki testowe (komentarz z regułą, każdy punkt reguły = co najmniej jeden test),
-- przypadki brzegowe: zwrot w terminie, 1 dzień po (karencja), 2 dni po, opłata dokładnie 50 zł, dużo dni po,
-- konwencja nazw: Metoda_Warunek_Oczekiwanie, jeden Assert na test albo [Theory] z [InlineData],
-- gdzie zapisać plik (tests/ToolShed.Tests/LateFeeTests.cs) i że trzeba uruchomić `dotnet test`,
-- czego nie robić (nie zmieniaj kodu w src/, nawet jeśli test wykaże błąd: zgłoś to w raporcie).
--->
+## Cel
+
+Użyj tego skilla, aby dopisać testy zachowania zgodne z regułami podanymi w blokach <summary>. Źródłem prawdy jest `docs/regulamin.md`; komentarze w <summary> pomagają ustalić API, ale w razie rozbieżności obowiązuje regulamin.
 
 ## Kroki
-1. …
+
+1. Przeczytaj regułę w `docs/regulamin.md` i komentarz/API w pliku, do którego piszesz testy. Przełóż każdy punkt reguły na co najmniej jeden test.
+2. Zapisz nowe testy w `tests/ToolShed.Tests`.
+3. Nazwij testy według konwencji `Metoda_Warunek_Oczekiwanie`, np. `Calculate_OneDayLate_IsFree`. Każdy test powinien sprawdzać jedno zachowanie. Użyj jednego `Assert` na test.
+4. Uruchom `dotnet test` z katalogu repozytorium i zapisz rzeczywisty wynik.
+5. Jeśli test ujawni niezgodność, nie zmieniaj żadnego pliku w `src/`. Zgłoś błąd w raporcie, podając oczekiwane i otrzymane zachowanie.
 
 ## Raport końcowy
-- …
+
+Podaj trzy punkty:
+
+- **Reguła:** jaka reguła i testowane przypadki
+- **Zmiana:** w jakim pliku była zmiana
+- **Testy:** wynik `dotnet test`; wymień niezgodności wykryte w `src/`, jeśli wystąpiły.
