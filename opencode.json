@@ -24,7 +24,7 @@
         "type": "remote",
         "url": "https://learn.microsoft.com/api/mcp",
         "oauth": false,
-        "disabled": true
+        "disabled": false
       },
       "context7": {
         "type": "remote",
