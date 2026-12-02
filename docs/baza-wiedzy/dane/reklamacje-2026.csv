@@ -1,0 +1,46 @@
+data;punkt;sprzet;typ;status
+2026-01-11;Warszawa;Szlifierka kątowa;brak elementu;w toku
+2026-01-20;Warszawa;Odkurzacz przemysłowy;czystość;w toku
+2026-02-13;Poznań;Myjka ciśnieniowa;naliczona opłata;odrzucona
+2026-02-15;Gdańsk;Namiot 4-osobowy;naliczona opłata;uznana
+2026-02-20;Gdańsk;Szlifierka kątowa;naliczona opłata;uznana
+2026-02-24;Warszawa;Szlifierka kątowa;naliczona opłata;uznana
+2026-02-25;Warszawa;Namiot 4-osobowy;brak elementu;uznana
+2026-03-09;Wrocław;Namiot 4-osobowy;czystość;w toku
+2026-03-12;Poznań;Namiot 4-osobowy;obsługa;uznana
+2026-03-13;Warszawa;Namiot 4-osobowy;usterka;odrzucona
+2026-03-17;Warszawa;Namiot 4-osobowy;obsługa;w toku
+2026-03-18;Poznań;Drabina 3-częściowa;obsługa;uznana
+2026-03-21;Warszawa;Drabina 3-częściowa;usterka;w toku
+2026-04-17;Gdańsk;Odkurzacz przemysłowy;obsługa;uznana
+2026-04-19;Kraków;Kosiarka spalinowa;usterka;w toku
+2026-05-05;Warszawa;Namiot 4-osobowy;czystość;odrzucona
+2026-05-07;Poznań;Drabina 3-częściowa;usterka;uznana
+2026-05-08;Gdańsk;Namiot 4-osobowy;obsługa;w toku
+2026-05-18;Poznań;Odkurzacz przemysłowy;naliczona opłata;w toku
+2026-05-26;Warszawa;Namiot 4-osobowy;obsługa;odrzucona
+2026-06-02;Poznań;Myjka ciśnieniowa;obsługa;uznana
+2026-06-07;Poznań;Namiot 4-osobowy;obsługa;w toku
+2026-06-15;Warszawa;Drabina 3-częściowa;obsługa;uznana
+2026-06-25;Wrocław;Odkurzacz przemysłowy;czystość;w toku
+2026-07-08;Gdańsk;Wiertarka udarowa;czystość;odrzucona
+2026-07-12;Gdańsk;Nożyce do żywopłotu;obsługa;uznana
+2026-07-15;Gdańsk;Szlifierka kątowa;usterka;odrzucona
+2026-07-19;Warszawa;Szlifierka kątowa;czystość;uznana
+2026-07-27;Wrocław;Szlifierka kątowa;naliczona opłata;odrzucona
+2026-08-05;Gdańsk;Myjka ciśnieniowa;czystość;w toku
+2026-08-16;Warszawa;Kosiarka spalinowa;czystość;w toku
+2026-08-17;Poznań;Szlifierka kątowa;obsługa;w toku
+2026-08-25;Wrocław;Kosiarka spalinowa;czystość;uznana
+2026-09-04;Wrocław;Szlifierka kątowa;usterka;odrzucona
+2026-09-05;Warszawa;Drabina 3-częściowa;czystość;odrzucona
+2026-09-13;Kraków;Nożyce do żywopłotu;obsługa;uznana
+2026-10-11;Poznań;Namiot 4-osobowy;naliczona opłata;uznana
+2026-10-16;Wrocław;Kosiarka spalinowa;brak elementu;w toku
+2026-10-17;Kraków;Odkurzacz przemysłowy;czystość;odrzucona
+2026-10-25;Gdańsk;Wiertarka udarowa;czystość;odrzucona
+2026-11-02;Kraków;Kosiarka spalinowa;usterka;w toku
+2026-11-18;Gdańsk;Namiot 4-osobowy;brak elementu;odrzucona
+2026-11-20;Kraków;Szlifierka kątowa;czystość;odrzucona
+2026-11-23;Gdańsk;Kosiarka spalinowa;czystość;uznana
+2026-11-26;Warszawa;Kosiarka spalinowa;brak elementu;w toku
