@@ -7,4 +7,5 @@ public record PriceQuote(
     decimal BasePrice,
     decimal WeekendDiscount,
     decimal MemberDiscount,
+    decimal LongTermDiscount,
     decimal Total);
