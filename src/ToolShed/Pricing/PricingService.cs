@@ -67,7 +67,9 @@ public class PricingService
     private static int CountWeekendDays(DateOnly from, DateOnly to)
     {
         var count = 0;
-        for (var day = from; day < to; day = day.AddDays(1))
+        // RENT-12 + RENT-30: okres liczy się włącznie z dniem zwrotu,
+        // więc dzień zwrotu też podlega rabacie, jeśli jest sobotą lub niedzielą.
+        for (var day = from; day <= to; day = day.AddDays(1))
         {
             if (day.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
             {
