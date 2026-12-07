@@ -42,7 +42,7 @@ public class PricingService
     private static int CountWeekendDays(DateOnly from, DateOnly to)
     {
         var count = 0;
-        for (var day = from; day < to; day = day.AddDays(1))
+        for (var day = from; day <= to; day = day.AddDays(1))
         {
             if (day.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday)
             {
