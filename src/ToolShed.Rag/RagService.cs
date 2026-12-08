@@ -4,7 +4,7 @@ using Microsoft.Extensions.VectorData;
 
 namespace ToolShed.Rag;
 
-public sealed record SearchHit(int Rank, string Source, string Heading, double Score, string Text);
+public sealed record SearchHit(int Rank, string Source, string Heading, double Score, string Text, string Metadata);
 
 public sealed record AskResult(string Answer, IReadOnlyList<SearchHit> Sources, long? Tokens);
 
@@ -19,7 +19,12 @@ public sealed class RagService(
 {
     public const string SystemPrompt =
         "Jesteś asystentem obsługi klienta wypożyczalni ToolShed. " +
+        "W tym scenariuszu dziś jest 8 grudnia 2026. " +
+        "Przy pytaniach o stan aktualny sprawdzaj metadane dokumentów: preferuj status obowiązujący i daty obowiązywania obejmujące dziś. " +
+        "Dokumenty archiwalne i maile z wcześniejszą datą traktuj jako historyczne; nie łącz sprzecznych cen ani zasad z różnych okresów. " +
         "Odpowiadasz wyłącznie na podstawie fragmentów dokumentów podanych w wiadomości użytkownika. " +
+        "Sprawdzaj wszystkie podane fragmenty, nie tylko pierwsze wyniki. Gdy pytanie łączy kilka warunków albo nie podaje lokalizacji, zestawiaj informacje z różnych fragmentów i podawaj odpowiedź warunkową, jeśli dokumenty ją uzasadniają. " +
+        "Nie odmawiaj odpowiedzi, jeśli którykolwiek z fragmentów zawiera potrzebny fakt. " +
         "Po każdym zdaniu z faktem podaj numer fragmentu w nawiasie kwadratowym, np. [2]. " +
         "Jeśli fragmenty nie zawierają odpowiedzi, napisz: „Nie znalazłem tego w dokumentach.” " +
         "Odpowiadaj krótko, po polsku.";
@@ -29,7 +34,7 @@ public sealed class RagService(
         var vector = await embeddings.GenerateVectorAsync(query, cancellationToken: ct);
         var hits = new List<SearchHit>();
         await foreach (var r in collection.SearchAsync(vector, top ?? options.TopK, cancellationToken: ct))
-            hits.Add(new SearchHit(hits.Count + 1, r.Record.Source, r.Record.Heading, Math.Round(r.Score ?? 0, 4), r.Record.Text));
+            hits.Add(new SearchHit(hits.Count + 1, r.Record.Source, r.Record.Heading, Math.Round(r.Score ?? 0, 4), r.Record.Text, r.Record.Metadata));
         return hits;
     }
 
@@ -39,7 +44,7 @@ public sealed class RagService(
 
         var user = new StringBuilder("Fragmenty dokumentów:\n\n");
         foreach (var h in hits)
-            user.Append($"[{h.Rank}] (źródło: {h.Source})\n{h.Text}\n\n");
+            user.Append($"[{h.Rank}] (źródło: {h.Source}; metadane: {h.Metadata})\n{h.Text}\n\n");
         user.Append($"Pytanie: {question}");
 
         var response = await chat.GetResponseAsync(
