@@ -12,6 +12,8 @@ public static class MarkdownChunker
     {
         var lines = content.Replace("\r\n", "\n").Split('\n').ToList();
         var front = ReadFrontmatter(lines);
+        if (source.Split('/').Contains("maile", StringComparer.OrdinalIgnoreCase))
+            lines = EmailCleaner.Clean(string.Join('\n', lines)).Split('\n').ToList();
 
         var title = lines.FirstOrDefault(l => l.StartsWith("# "))?[2..].Trim()
                     ?? Path.GetFileNameWithoutExtension(source);

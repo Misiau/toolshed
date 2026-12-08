@@ -16,6 +16,8 @@ public sealed class KnowledgeIngestor(
     EmbeddingCache cache,
     RagOptions options)
 {
+    public IReadOnlyList<KnowledgeChunk> IndexedChunks { get; private set; } = [];
+
     public async Task<IngestResult> IngestAsync(CancellationToken ct = default)
     {
         var sw = Stopwatch.StartNew();
@@ -27,6 +29,7 @@ public sealed class KnowledgeIngestor(
             var source = Path.GetRelativePath(options.RepoRoot, file).Replace('\\', '/');
             chunks.AddRange(MarkdownChunker.Chunk(source, await File.ReadAllTextAsync(file, ct), options.MaxChunkChars));
         }
+        IndexedChunks = chunks;
 
         // Embeddingi liczymy tylko dla fragmentów, których nie ma w pamięci (nowe albo zmienione).
         var missing = chunks.Where(c => !cache.TryGet(EmbeddingCache.Key(options.EmbeddingModel, c.Text), out _)).ToList();
