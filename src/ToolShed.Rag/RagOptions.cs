@@ -12,7 +12,7 @@ public sealed record RagOptions
 
     public string EmbeddingModel { get; init; } = "gemini-embedding-001";
     public string ChatModel { get; init; } = "gemini-3.8-flash";
-    public int TopK { get; init; } = 5;
+    public int TopK { get; init; } = 20;
     public int MaxChunkChars { get; init; } = 1500;
     public int EmbeddingBatchSize { get; init; } = 20;
     public string CachePath { get; init; } = "";
