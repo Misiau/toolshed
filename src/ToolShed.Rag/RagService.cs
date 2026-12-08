@@ -42,9 +42,9 @@ public sealed class RagService(
             user.Append($"[{h.Rank}] (źródło: {h.Source})\n{h.Text}\n\n");
         user.Append($"Pytanie: {question}");
 
-        var response = await chat.GetResponseAsync(
+        var response = await KnowledgeIngestor.WithRetryAsync(() => chat.GetResponseAsync(
             [new ChatMessage(ChatRole.System, SystemPrompt), new ChatMessage(ChatRole.User, user.ToString())],
-            cancellationToken: ct);
+            cancellationToken: ct), ct);
 
         return new AskResult(response.Text, hits, response.Usage?.TotalTokenCount);
     }

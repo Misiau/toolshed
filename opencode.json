@@ -2,21 +2,81 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "google/gemini-3.5-flash-lite",
   "permissions": [
-    { "action": "edit", "resource": "*", "effect": "ask" },
-    { "action": "edit", "resource": "tests/ToolShed.Tests/LoanTests.cs", "effect": "deny" },
-    { "action": "edit", "resource": "tests/ToolShed.Tests/PricingServiceTests.cs", "effect": "deny" },
-    { "action": "edit", "resource": "tests/ToolShed.Tests/AvailabilityServiceTests.cs", "effect": "deny" },
-    { "action": "edit", "resource": "tests/ToolShed.Tests/LoanServiceTests.cs", "effect": "deny" },
-    { "action": "edit", "resource": "docs/regulamin.md", "effect": "deny" },
-    { "action": "shell", "resource": "*", "effect": "ask" },
-    { "action": "shell", "resource": "dotnet build *", "effect": "allow" },
-    { "action": "shell", "resource": "dotnet test *", "effect": "allow" },
-    { "action": "shell", "resource": "git status *", "effect": "allow" },
-    { "action": "shell", "resource": "git diff *", "effect": "allow" },
-    { "action": "shell", "resource": "git push *", "effect": "deny" },
-    { "action": "read", "resource": "*.env", "effect": "deny" },
-    { "action": "webfetch", "resource": "*", "effect": "deny" },
-    { "action": "skill", "resource": "*", "effect": "allow" }
+    {
+      "action": "edit",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "tests/ToolShed.Tests/LoanTests.cs",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "tests/ToolShed.Tests/PricingServiceTests.cs",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "tests/ToolShed.Tests/AvailabilityServiceTests.cs",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "tests/ToolShed.Tests/LoanServiceTests.cs",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "docs/regulamin.md",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "skill",
+      "resource": "*",
+      "effect": "allow"
+    }
   ],
   "mcp": {
     "servers": {
@@ -30,6 +90,14 @@
         "type": "remote",
         "url": "https://mcp.context7.com/mcp",
         "oauth": false,
+        "disabled": true
+      },
+      "toolshed": {
+        "type": "local",
+        "command": [
+          "dotnet",
+          "src/ToolShed.Mcp/bin/Debug/net8.0/ToolShed.Mcp.dll"
+        ],
         "disabled": true
       }
     }

@@ -36,7 +36,7 @@ public sealed class KnowledgeIngestor(
             for (var i = 0; i < batch.Length; i++)
                 cache.Set(EmbeddingCache.Key(options.EmbeddingModel, batch[i].Text), vectors[i].Vector.ToArray());
             cache.Save();
-            Console.WriteLine($"  embeddingi: {Math.Min(missing.IndexOf(batch[^1]) + 1, missing.Count)}/{missing.Count}");
+            Console.Error.WriteLine($"  embeddingi: {Math.Min(missing.IndexOf(batch[^1]) + 1, missing.Count)}/{missing.Count}");
         }
 
         foreach (var c in chunks)
@@ -62,16 +62,16 @@ public sealed class KnowledgeIngestor(
         }
     }
 
-    /// <summary>Darmowy plan Gemini ma limity na minutę: przy 429 czekamy i próbujemy ponownie.</summary>
-    private static async Task<T> WithRetryAsync<T>(Func<Task<T>> call, CancellationToken ct)
+    /// <summary>Darmowy plan Gemini ma limity na minutę (429), a serwer bywa przeciążony (503): czekamy i próbujemy ponownie.</summary>
+    internal static async Task<T> WithRetryAsync<T>(Func<Task<T>> call, CancellationToken ct)
     {
         for (var attempt = 1; ; attempt++)
         {
             try { return await call(); }
-            catch (ClientResultException ex) when (ex.Status == 429 && attempt < 6)
+            catch (ClientResultException ex) when (ex.Status is 429 or 503 && attempt < 6)
             {
                 var wait = TimeSpan.FromSeconds(15 * attempt);
-                Console.WriteLine($"  limit zapytań (429), czekam {wait.TotalSeconds} s…");
+                Console.Error.WriteLine($"  serwer Gemini zajęty ({ex.Status}), czekam {wait.TotalSeconds} s…");
                 await Task.Delay(wait, ct);
             }
         }

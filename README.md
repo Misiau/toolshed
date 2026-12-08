@@ -167,6 +167,8 @@ Uruchamiasz Ty, nie agent: `dotnet run` się nie kończy, a agent czekałby w ni
 | `src/ToolShed/Services/` | `LoanService`: wypożyczenie i zwrot (RENT-13, RENT-70) |
 | `src/ToolShed/Notifications/`, `Reporting/` | przypomnienia (RENT-60), raport miesięczny (RENT-80) |
 | `src/ToolShed.Api/` | minimal API + `requests.http` |
+| `src/ToolShed.Rag/`, `docs/baza-wiedzy/` | API z RAG nad bazą wiedzy (S05) |
+| `src/ToolShed.Mcp/` | serwer MCP (stdio) z narzędziami ToolShed (S06) |
 | `tests/ToolShed.Tests/` | 16 testów xUnit; istniejące pliki testów są chronione w `opencode.json` |
 
 Na starcie `dotnet test`: **15 zielonych, 1 czerwony**.
