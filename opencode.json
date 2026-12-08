@@ -31,6 +31,16 @@
         "url": "https://mcp.context7.com/mcp",
         "oauth": false,
         "disabled": true
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:GITHUB_TOKEN}",
+          "X-MCP-Readonly": "true"
+        },
+        "disabled": false
       }
     }
   }
