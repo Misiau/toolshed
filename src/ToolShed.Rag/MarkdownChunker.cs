@@ -33,12 +33,17 @@ public static class MarkdownChunker
         }
         sections.Add((heading, body.ToString()));
 
+        var isMail = front.GetValueOrDefault("typ", "") == "mail";
         var chunks = new List<KnowledgeChunk>();
         foreach (var (h, b) in sections)
         {
-            var text = b.Trim();
+            var text = isMail ? MailCleaner.Clean(b) : b.Trim();
             if (text.Length == 0) continue;
-            foreach (var part in SplitLong(text, maxChars))
+
+            // Tabela: jeden wiersz = jeden fragment („Sprzęt: Kosiarka spalinowa; Stawka: 60”), reszta sekcji osobno.
+            var (prose, rows) = isMail ? (text, new List<string>()) : SplitTables(text);
+            var parts = (prose.Length > 0 ? SplitLong(prose, maxChars) : []).Concat(rows);
+            foreach (var part in parts)
             {
                 var prefix = h.Length > 0 ? $"{title} > {h}" : title;
                 chunks.Add(new KnowledgeChunk
@@ -71,6 +76,47 @@ public static class MarkdownChunker
         lines.RemoveRange(0, end + 1);
         return result;
     }
+
+    /// <summary>
+    /// Wyjmuje z sekcji tabele Markdown (wiersz nagłówka + „|---|”) i zamienia każdy wiersz danych na tekst
+    /// „Nagłówek: wartość; …”. Cała tabela w jednym fragmencie ma wektor uśredniony z wielu pozycji
+    /// (cennik: 8 sprzętów) i przegrywa z krótkim mailem o jednej cenie. Zwraca tekst bez tabel i listę wierszy.
+    /// </summary>
+    internal static (string Prose, List<string> Rows) SplitTables(string text)
+    {
+        var lines = text.Split('\n');
+        var prose = new StringBuilder();
+        var rows = new List<string>();
+        for (var i = 0; i < lines.Length; i++)
+        {
+            if (!IsTableLine(lines[i]) || i + 1 >= lines.Length || !IsSeparator(lines[i + 1]))
+            {
+                prose.Append(lines[i]).Append('\n');
+                continue;
+            }
+
+            var headers = Cells(lines[i]);
+            i += 2;
+            for (; i < lines.Length && IsTableLine(lines[i]); i++)
+            {
+                var row = headers.Zip(Cells(lines[i]))
+                    .Where(p => p.Second.Length > 0)
+                    .Select(p => p.First.Length > 0 ? $"{p.First}: {p.Second}" : p.Second);
+                var joined = string.Join("; ", row);
+                if (joined.Length > 0) rows.Add(joined);
+            }
+            i--;
+        }
+        return (prose.ToString().Trim(), rows);
+    }
+
+    private static bool IsTableLine(string line) => line.TrimStart().StartsWith('|');
+
+    private static bool IsSeparator(string line) =>
+        IsTableLine(line) && line.Trim().Trim('|').Split('|').All(c => c.Trim().Trim(':').Length > 0 && c.Trim().Trim(':').All(ch => ch == '-'));
+
+    private static List<string> Cells(string line) =>
+        line.Trim().Trim('|').Split('|').Select(c => c.Trim()).ToList();
 
     /// <summary>Za długą sekcję tnie po akapitach, nie w połowie zdania.</summary>
     private static IEnumerable<string> SplitLong(string text, int maxChars)

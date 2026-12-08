@@ -14,7 +14,8 @@ public sealed class KnowledgeIngestor(
     IEmbeddingGenerator<string, Embedding<float>> embeddings,
     VectorStoreCollection<string, KnowledgeChunk> collection,
     EmbeddingCache cache,
-    RagOptions options)
+    RagOptions options,
+    KeywordIndex? keywords = null)
 {
     public async Task<IngestResult> IngestAsync(CancellationToken ct = default)
     {
@@ -47,6 +48,7 @@ public sealed class KnowledgeIngestor(
 
         await collection.EnsureCollectionExistsAsync(ct);
         await collection.UpsertAsync(chunks, ct);
+        keywords?.Build(chunks);
         return new IngestResult(files.Count, chunks.Count, missing.Count, sw.ElapsedMilliseconds);
     }
 

@@ -6,15 +6,33 @@ using ToolShed.Agent;
 //   $env:GEMINI_API_KEY = "<klucz z AI Studio>"   # tylko w tej sesji terminala, nigdy w pliku w repo
 //   dotnet run --project src/ToolShed.Agent -- "Ile zapłaci Anna (klient 1) za namiot (sprzęt 8) od soboty 5.12 do niedzieli 6.12.2026?"
 // Opcjonalnie: $env:GEMINI_MODEL = "gemini-3.6-flash"; flaga --save-trace zapisuje całą historię do docs/runs/.
+// Lokalnie przez Ollamę (bez klucza): OLLAMA_MODEL=qwen4:35b-a3b dotnet run --project src/ToolShed.Agent -- "..."
+//   Opcjonalnie OLLAMA_BASE_URL (domyślnie http://localhost:11434/v1/). Model musi wspierać narzędzia (tools).
 
-var key = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
-if (string.IsNullOrWhiteSpace(key))
+var ollamaModel = Environment.GetEnvironmentVariable("OLLAMA_MODEL");
+string modelName;
+GeminiChatModel chat;
+if (!string.IsNullOrWhiteSpace(ollamaModel))
 {
-    Console.Error.WriteLine("Brak zmiennej środowiskowej GEMINI_API_KEY. Ustaw ją w terminalu: $env:GEMINI_API_KEY = \"...\"");
-    return 1;
+    // Ollama ma endpoint zgodny z OpenAI: ten sam klient, inny adres; klucz jest ignorowany.
+    var baseUrl = Environment.GetEnvironmentVariable("OLLAMA_BASE_URL") ?? "http://localhost:11434/v1/";
+    var http = new HttpClient { BaseAddress = new Uri(baseUrl), Timeout = TimeSpan.FromMinutes(10) };
+    modelName = ollamaModel;
+    chat = new GeminiChatModel("ollama", modelName, http);
+}
+else
+{
+    var key = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+    if (string.IsNullOrWhiteSpace(key))
+    {
+        Console.Error.WriteLine("Brak zmiennej środowiskowej GEMINI_API_KEY (albo OLLAMA_MODEL dla lokalnej Ollamy). Ustaw ją w terminalu: $env:GEMINI_API_KEY = \"...\"");
+        return 1;
+    }
+
+    modelName = Environment.GetEnvironmentVariable("GEMINI_MODEL") ?? "gemini-3.8-flash";
+    chat = new GeminiChatModel(key, modelName);
 }
 
-var modelName = Environment.GetEnvironmentVariable("GEMINI_MODEL") ?? "gemini-3.8-flash";
 var saveTrace = args.Contains("--save-trace");
 string goal;
 
@@ -29,7 +47,6 @@ var systemPrompt = $"""
     {agentsMd}
     """;
 
-var chat = new GeminiChatModel(key, modelName);
 goal = string.Join(' ', args.Where(a => a != "--save-trace"));
 if (string.IsNullOrWhiteSpace(goal))
 {

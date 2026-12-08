@@ -1,5 +1,6 @@
 // ToolShed.Rag: proste API z RAG nad bazą wiedzy ToolShed (docs/baza-wiedzy + docs/regulamin.md).
 // Start: $env:GEMINI_API_KEY = "<klucz>"; dotnet run --project src/ToolShed.Rag
+// Lokalnie (Ollama): OLLAMA_MODEL=gemma4:26b-mlx [OLLAMA_EMBEDDING_MODEL=embeddinggemma-2:740m-nvfp4] dotnet run --project src/ToolShed.Rag
 // Przy starcie indeksuje dokumenty (embeddingi trafiają do .rag-cache/, drugi start jest szybki), potem:
 //   GET  http://localhost:5090/search?q=olej do kosiarki      → fragmenty i podobieństwo
 //   GET  http://localhost:5090/ask?q=Ile kosztuje kosiarka?    → odpowiedź modelu ze źródłami
@@ -11,15 +12,25 @@ using Microsoft.SemanticKernel.Connectors.InMemory;
 using OpenAI;
 using ToolShed.Rag;
 
-var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
-if (string.IsNullOrWhiteSpace(apiKey))
-{
-    Console.Error.WriteLine("Brak zmiennej środowiskowej GEMINI_API_KEY. Ustaw ją w tym terminalu: $env:GEMINI_API_KEY = \"<klucz>\"");
-    return 1;
-}
-
 var options = RagOptions.FromEnvironment();
-var openAi = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(RagOptions.GeminiBaseUrl) });
+OpenAIClient openAi;
+if (options.OllamaUrl is { } ollamaUrl)
+{
+    // Lokalna Ollama: klucz jest ignorowany, modele lokalne odpowiadają wolniej, więc dłuższy limit czasu.
+    openAi = new OpenAIClient(new ApiKeyCredential("ollama"),
+        new OpenAIClientOptions { Endpoint = new Uri(ollamaUrl), NetworkTimeout = TimeSpan.FromMinutes(10) });
+}
+else
+{
+    var apiKey = Environment.GetEnvironmentVariable("GEMINI_API_KEY");
+    if (string.IsNullOrWhiteSpace(apiKey))
+    {
+        Console.Error.WriteLine("Brak zmiennej środowiskowej GEMINI_API_KEY (albo OLLAMA_MODEL dla lokalnej Ollamy). Ustaw ją w tym terminalu: $env:GEMINI_API_KEY = \"<klucz>\"");
+        return 1;
+    }
+
+    openAi = new OpenAIClient(new ApiKeyCredential(apiKey), new OpenAIClientOptions { Endpoint = new Uri(RagOptions.GeminiBaseUrl) });
+}
 
 var builder = WebApplication.CreateBuilder(args);
 if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")))
@@ -27,11 +38,15 @@ if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("ASPNETCORE_URLS")))
 
 builder.Services.AddSingleton(options);
 builder.Services.AddSingleton(openAi.GetEmbeddingClient(options.EmbeddingModel).AsIEmbeddingGenerator());
-builder.Services.AddSingleton(openAi.GetChatClient(options.ChatModel).AsIChatClient());
+// UseFunctionInvocation: gdy model poprosi o narzędzie (policz_reklamacje), klient sam je wywoła i odeśle wynik.
+builder.Services.AddSingleton(openAi.GetChatClient(options.ChatModel).AsIChatClient().AsBuilder().UseFunctionInvocation().Build());
 // Magazyn wektorów w pamięci procesu. Zamiana na Qdrant, pgvector albo Azure AI Search = inny konektor tutaj.
 builder.Services.AddSingleton<VectorStoreCollection<string, KnowledgeChunk>>(
     new InMemoryVectorStore().GetCollection<string, KnowledgeChunk>("baza-wiedzy"));
 builder.Services.AddSingleton(new EmbeddingCache(options.CachePath));
+builder.Services.AddSingleton<KeywordIndex>();
+builder.Services.AddSingleton<ComplaintsTool>();
+builder.Services.AddSingleton<PriceTool>();
 builder.Services.AddSingleton<KnowledgeIngestor>();
 builder.Services.AddSingleton<RagService>();
 

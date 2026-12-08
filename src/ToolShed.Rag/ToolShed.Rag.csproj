@@ -9,6 +9,8 @@
   <ItemGroup>
     <!-- IChatClient i IEmbeddingGenerator (Microsoft.Extensions.AI) na kliencie OpenAI; Gemini ma endpoint zgodny z OpenAI. -->
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" Version="11.0.1" />
+    <!-- FunctionInvokingChatClient (UseFunctionInvocation): model woła narzędzie policz_reklamacje. -->
+    <PackageReference Include="Microsoft.Extensions.AI" Version="11.0.1" />
     <!-- Magazyn wektorów w pamięci (Microsoft.Extensions.VectorData). Zamiana na Qdrant / pgvector / AI Search = inny konektor. -->
     <PackageReference Include="Microsoft.SemanticKernel.Connectors.InMemory" Version="1.74.0-preview" />
   </ItemGroup>
