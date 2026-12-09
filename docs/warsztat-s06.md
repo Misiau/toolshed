@@ -1,5 +1,7 @@
 # S06: projekt tygodnia, serwer MCP dla ToolShed (do wtorku 15.12)
 
+Na spotkaniu: cała droga zmiany od rozmowy z klientem do PR-a i bramki, które jej pilnują. Ten projekt to dwie stacje tej linii: agent dostaje narzędzia (serwer MCP) i różne sposoby układania agentów (R3).
+
 W S05 RAG odpowiadał na pytania z dokumentów. Dwa pytania nie wyszły prawie nikomu: **ile reklamacji** (RAG nie liczy)
 i **ile zapłaci członek klubu** (model liczy z pamięci). Odpowiedź to **narzędzia**. Zamiast pisać własną pętlę agenta,
 dajemy narzędzia harnessowi, którego już używasz: przez **serwer MCP**.
@@ -97,11 +99,48 @@ Zasady dobrego narzędzia:
 - czytelny błąd zamiast wyjątku (`McpException` z podpowiedzią, co poprawić);
 - zwracaj to, czego model potrzebuje, nie cały obiekt z bazy.
 
-## R3. Zmierz: te same 20 pytań, teraz z narzędziami (ok. 1 h)
-Zadaj 20 pytań z `docs/projekt-s05/pytania-rag.md` w swoim harnessie z podłączonym serwerem i wypełnij `docs/projekt-s06/wyniki-mcp.md`:
-czy odpowiedź jest poprawna, które narzędzia wywołał model, porównanie z Twoim wynikiem z S05.
+## R3. Ten sam problem, różne wzorce orkiestracji (ok. 1,5-2 h)
+Na spotkaniu: agent w procesie i bramki. Zanim cokolwiek zautomatyzujemy, sprawdź, **jak układać agentów**.
+Źródło wzorców: wystąpienie „7 orchestration patterns backed by research” (Google, 2026, https://www.youtube.com/watch?v=IA6tr2Vq-3s).
+Teza z wystąpienia: więcej agentów to nie zawsze lepiej; każdy dodatkowy agent kosztuje koordynację.
 
-Oceniasz sam, z dokumentami i regulaminem. **Sprawdzaj też wyniki narzędzi**, nie tylko odpowiedź modelu: narzędzie to też kod.
+**Zadanie dla każdego wzorca jest to samo:** `count_complaints` z R2, od zera, czyli od taga `s06-start`, każdy wzorzec na osobnej gałęzi:
+```powershell
+git switch -c <nick>/s06-r3-a s06-start     # a, b, c... jedna gałąź na wzorzec
+```
+**Prompt jest ten sam, słowo w słowo** (inaczej porównanie nic nie znaczy):
+```
+Zaimplementuj narzędzie MCP count_complaints w src/ToolShed.Mcp/Tools/ComplaintTools.cs tak, żeby przeszły testy
+tests/ToolShed.Mcp.Tests (Todo_CountComplaintsTests). Nie zmieniaj istniejących testów. Opis narzędzia i parametrów
+ma mówić modelowi, kiedy go użyć i co zwraca. Uruchom dotnet test i zakończ, gdy wszystko jest zielone.
+```
+Zrób **A** i **co najmniej dwa** z B-F:
+
+| Wzorzec | Jak w tym zadaniu |
+|---|---|
+| **A. Jeden agent** | prompt i nic więcej. Punkt odniesienia |
+| **B. Budowniczy + weryfikator** | po implementacji osobny subagent w **świeżym kontekście** dostaje prompt i `git diff` (nie rozmowę budowniczego), sprawdza testy, opis i przypadki brzegowe (`2026-13`, pusty punkt), oddaje listę problemów; główny wątek poprawia |
+| **C. Best-of-N** | 3 agentów równolegle w 3 worktree, ten sam prompt; wygrywa ten, kto przechodzi `dotnet test`, potem lepszy opis i mniejszy diff. Testy decydują, nie Ty |
+| **D. Zespół recenzentów** | po A: 4 recenzentów tylko do odczytu, każdy jedno: (1) testy i przypadki brzegowe, (2) opis dla modelu, (3) błędy i komunikaty `McpException`, (4) prostota kodu. Raporty razem, potem poprawki |
+| **E. Rada modeli** | gdy masz 2-3 modele z różnych rodzin (np. Gemini w OpenCode + model w Codex): każdy proponuje sygnaturę i opis narzędzia, propozycje bez autorów, modele głosują; implementujesz zwycięski projekt |
+| **F. Pasy** | podział na niezależne części: `count_complaints` · Twoje narzędzie z R2 · opis w README. Sprawdź, czy przy tak małym zadaniu koordynacja się opłaca |
+
+Worktree dla C:
+```powershell
+git worktree add ..	oolshed-c1 -b <nick>/s06-r3-c1 s06-start    # c2, c3 tak samo
+git worktree remove ..	oolshed-c1                                # po wszystkim
+```
+Subagenci w harnessach:
+- **Codex:** poproś w rozmowie („uruchom subagenta, który…”) albo plik `.codex/agents/<nazwa>.toml` z `name`, `description`, `developer_instructions`.
+- **OpenCode:** `.opencode/agents/<nazwa>.md` z `mode: subagent`; treść pliku to prompt systemowy.
+- **Claude Code:** `.claude/agents/<nazwa>.md` z `name` i `description` (opcjonalnie `tools`, `model`).
+
+Dobry brief dla subagenta ma: **cel, format wyniku, narzędzia i źródła, granice** (np. „tylko czytasz, nie edytujesz”).
+Gdy główny wątek przekazuje zadanie dalej, niech przekaże **Twoje słowa dosłownie**, nie swoje streszczenie (problem „middle managera” z wystąpienia).
+
+Zapisz w `docs/projekt-s06/wzorce.md` (wzór w pliku): czas, tokeny albo koszt (jeśli harness pokazuje), czy testy przeszły za pierwszym razem,
+ile poprawek, co złapał weryfikator albo recenzenci. Na koniec 2-3 zdania: **który wzorzec wygrał przy tym zadaniu i dlaczego.**
+Do Draft PR idzie najlepsza wersja (`<nick>/s06`); pozostałe gałęzie możesz wypchnąć, nie musisz.
 
 ## R4. AI w Twoim zespole (ok. 15 min)
 Na spotkaniu rozmawialiśmy o tym, co dzieje się na rynku. Krótka notatka (5-8 zdań) w komentarzu pod projektem tygodnia
@@ -112,6 +151,7 @@ albo **prywatnie do prowadzącego na Teams**:
 **Bez nazw firm, klientów i szczegółów projektów.** Liczą się Twoje obserwacje, nie dane firmowe.
 
 ## Bonus
+- **Te same 20 pytań z narzędziami:** zadaj 20 pytań z `docs/projekt-s05/pytania-rag.md` w harnessie z podłączonym serwerem i wypełnij `docs/projekt-s06/wyniki-mcp.md` (poprawna? wywołane narzędzia? porównanie z S05). **Sprawdzaj też wyniki narzędzi**, nie tylko odpowiedź modelu: narzędzie to też kod.
 - **Serwer zdalny (HTTP):** drugi projekt `ToolShed.Mcp.Http` z pakietem `ModelContextProtocol.AspNetCore`: `WithHttpTransport()` i `app.MapMcp()`. Podłącz go w harnessie przez `url`. Co zmienia się w bezpieczeństwie, gdy serwer nie działa już na Twoim komputerze?
 - **Inwentarz kryptografii z agentem:** w dowolnym publicznym repo .NET (nie firmowym) poproś agenta o listę miejsc, gdzie kod używa kryptografii (algorytm, długość klucza, krzywa, np. `ECDsa`, `nistP256`, `RSA`, ustawienia TLS). Zweryfikuj 3 wyniki ręcznie. Ile znalazł, ile było fałszywych?
 
