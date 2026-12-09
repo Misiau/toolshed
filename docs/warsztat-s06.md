@@ -86,6 +86,7 @@ Zapisz, które narzędzie wywołał i z jakimi argumentami.
 
 ## R2. Narzędzie, którego RAG nie zastąpi (ok. 1-1,5 h)
 1. **`count_complaints`** w `src/ToolShed.Mcp/Tools/ComplaintTools.cs`: opis, walidacja miesiąca, filtry, podział według typu.
+   Robisz R3? Kod weź z najlepszego wariantu R3; tutaj tylko przepisujesz opis własnymi słowami.
    Cel: `dotnet test tests/ToolShed.Mcp.Tests` cały zielony. Agent może pomóc, ale **opis narzędzia napisz sam**: to on decyduje, czy model go użyje.
 2. **Jedno własne narzędzie**. Propozycje:
    - `check_availability` (`AvailabilityService`, RENT-50..52);
@@ -114,6 +115,8 @@ Zaimplementuj narzędzie MCP count_complaints w src/ToolShed.Mcp/Tools/Complaint
 tests/ToolShed.Mcp.Tests (Todo_CountComplaintsTests). Nie zmieniaj istniejących testów. Opis narzędzia i parametrów
 ma mówić modelowi, kiedy go użyć i co zwraca. Uruchom dotnet test i zakończ, gdy wszystko jest zielone.
 ```
+Bramki w małej skali: testy `Todo_*` to bramka **blokująca** (rozstrzygają best-of-N), weryfikator i recenzenci to bramka **doradcza** (ich uwagi oceniasz Ty).
+
 Zrób **A** i **co najmniej dwa** z B-F:
 
 | Wzorzec | Jak w tym zadaniu |
@@ -158,8 +161,11 @@ albo **prywatnie do prowadzącego na Teams**:
 ---
 
 ## Oddajesz
-1. **Draft PR** `S06 · <nick>` z gałęzi `<nick>/s06`. Nie scalamy.
-2. **Raport** w komentarzu pod „S06 · Projekt tygodnia: serwer MCP” (wzór w issue). Albo **prywatnie prowadzącemu na Teams**.
+1. **Draft PR** `S06 · <nick>` z gałęzi `<nick>/s06`: najlepszy wariant `count_complaints` z R3 z opisem przepisanym własnymi słowami (R2) i Twoje narzędzie z testem. Nie scalamy.
+2. **`docs/projekt-s06/wzorce.md`** wypełniony, w tym samym PR.
+3. **Raport** w komentarzu pod „S06 · Projekt tygodnia: serwer MCP” (wzór w issue). Albo **prywatnie prowadzącemu na Teams**.
+
+Po best-of-N usuń dodatkowe worktree (`git worktree remove ..	oolshed-c1` itd.), żeby nie zostały katalogi z kopią repo.
 
 ## Gdy coś nie działa
 | Objaw | Przyczyna |
