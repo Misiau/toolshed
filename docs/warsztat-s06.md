@@ -130,8 +130,8 @@ Zrób **A** i **co najmniej dwa** z B-F:
 
 Worktree dla C:
 ```powershell
-git worktree add ..	oolshed-c1 -b <nick>/s06-r3-c1 s06-start    # c2, c3 tak samo
-git worktree remove ..	oolshed-c1                                # po wszystkim
+git worktree add ../toolshed-c1 -b <nick>/s06-r3-c1 s06-start    # c2, c3 tak samo
+git worktree remove ../toolshed-c1                                # po wszystkim
 ```
 Subagenci w harnessach:
 - **Codex:** poproś w rozmowie („uruchom subagenta, który…”) albo plik `.codex/agents/<nazwa>.toml` z `name`, `description`, `developer_instructions`.
@@ -165,7 +165,7 @@ albo **prywatnie do prowadzącego na Teams**:
 2. **`docs/projekt-s06/wzorce.md`** wypełniony, w tym samym PR.
 3. **Raport** w komentarzu pod „S06 · Projekt tygodnia: serwer MCP” (wzór w issue). Albo **prywatnie prowadzącemu na Teams**.
 
-Po best-of-N usuń dodatkowe worktree (`git worktree remove ..	oolshed-c1` itd.), żeby nie zostały katalogi z kopią repo.
+Po best-of-N usuń dodatkowe worktree (`git worktree remove ../toolshed-c1` itd.), żeby nie zostały katalogi z kopią repo.
 
 ## Gdy coś nie działa
 | Objaw | Przyczyna |
