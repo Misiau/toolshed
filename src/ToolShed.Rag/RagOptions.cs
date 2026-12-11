@@ -16,6 +16,7 @@ public sealed record RagOptions
     public int MaxChunkChars { get; init; } = 1500;
     public int EmbeddingBatchSize { get; init; } = 20;
     public string CachePath { get; init; } = "";
+    public DateOnly AsOfDate { get; init; } = new(2026, 12, 8);
 
     public static RagOptions FromEnvironment()
     {
@@ -28,6 +29,7 @@ public sealed record RagOptions
             EmbeddingModel = Env("RAG_EMBEDDING_MODEL") ?? o.EmbeddingModel,
             TopK = int.TryParse(Env("RAG_TOP_K"), out var k) ? k : o.TopK,
             MaxChunkChars = int.TryParse(Env("RAG_CHUNK_CHARS"), out var c) ? c : o.MaxChunkChars,
+            AsOfDate = DateOnly.TryParseExact(Env("RAG_AS_OF_DATE"), "yyyy-MM-dd", null, System.Globalization.DateTimeStyles.None, out var date) ? date : o.AsOfDate,
         };
     }
 
