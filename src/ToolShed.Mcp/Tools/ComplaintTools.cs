@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Globalization;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
 namespace ToolShed.Mcp.Tools;
@@ -11,21 +13,37 @@ namespace ToolShed.Mcp.Tools;
 [McpServerToolType]
 public static class ComplaintTools
 {
-    // TODO R2: dopisz opis: kiedy model ma użyć narzędzia, co zwraca, jakie wartości przyjmują filtry.
-    // Testy: tests/ToolShed.Mcp.Tests/Todo_CountComplaintsTests.cs (czerwone, dopóki nie zrobisz zadania).
     [McpServerTool(Name = "count_complaints", ReadOnly = true)]
-    [Description("TODO")]
+    [Description("Liczy reklamacje z bazy ToolShed dla wskazanego miesiąca (RRRR-MM). Użyj, gdy pytanie dotyczy liczby reklamacji. Może być też z opcjonalnym filtrem punktu lub statusu. Zwraca łączną liczbę reklamacji i podział według typu.")]
     public static ComplaintCount CountComplaints(
         ComplaintData data,
         [Description("Miesiąc RRRR-MM, np. 2026-10.")] string month,
-        [Description("Opcjonalnie: punkt (miasto), np. Gdańsk.")] string? point = null,
+        [Description("Opcjonalnie: punkt, np. Gdańsk.")] string? point = null,
         [Description("Opcjonalnie: status: uznana, odrzucona, w toku.")] string? status = null)
     {
-        // TODO R2:
-        // 1. Sprawdź format miesiąca; zły format = McpException z czytelnym komunikatem (model go zobaczy i poprawi wywołanie).
-        // 2. Policz wiersze z danego miesiąca, z filtrami point i status (wielkość liter bez znaczenia).
-        // 3. Zwróć liczbę i podział według typu reklamacji.
-        throw new NotImplementedException("TODO R2: count_complaints");
+        if (string.IsNullOrWhiteSpace(month) ||
+            !DateOnly.TryParseExact($"{month}-01", "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var firstDay))
+        {
+            throw new McpException($"Miesiąc „{month}” ma nieprawidłowy format. Użyj formatu RRRR-MM, np. 2026-10.");
+        }
+
+        var normalizedPoint = string.IsNullOrWhiteSpace(point) ? null : point.Trim();
+        var normalizedStatus = string.IsNullOrWhiteSpace(status) ? null : status.Trim();
+
+        var matching = data.Rows.Where(complaint =>
+            complaint.Date.Year == firstDay.Year &&
+            complaint.Date.Month == firstDay.Month &&
+            (normalizedPoint is null || string.Equals(complaint.Point, normalizedPoint, StringComparison.OrdinalIgnoreCase)) &&
+            (normalizedStatus is null || string.Equals(complaint.Status, normalizedStatus, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        var byType = matching
+            .GroupBy(complaint => complaint.Type, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.Count(), StringComparer.OrdinalIgnoreCase);
+
+        return new ComplaintCount(month, normalizedPoint, normalizedStatus, matching.Count, byType);
     }
 }
 

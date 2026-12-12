@@ -34,3 +34,5 @@ Na pytanie _Ile kosztuje kosiarka od środy do piątku dla Piotra?_ odpowiedzia�
         }
     },
 ```
+
+## R2. count_complaints i jedno własne narzędzie
