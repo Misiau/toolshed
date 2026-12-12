@@ -23,6 +23,23 @@ builder.Services.AddSingleton(options);
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddSingleton<IItemRepository>(_ => new InMemoryItemRepository(SampleData.Items));
 builder.Services.AddSingleton<ICustomerRepository>(_ => new InMemoryCustomerRepository(SampleData.Customers));
+builder.Services.AddSingleton<ILoanRepository>(services =>
+{
+    var loans = new InMemoryLoanRepository();
+    var today = services.GetRequiredService<IClock>().Today;
+    const int overdueItemId = 5;
+    loans.Add(new Loan
+    {
+        ItemId = overdueItemId,
+        CustomerId = 2,
+        ItemName = SampleData.Items.Single(item => item.Id == overdueItemId).Name,
+        PickupDate = today.AddDays(-6),
+        DueDate = today.AddDays(-3),
+        TotalPrice = 60m,
+        Deposit = 140m,
+    });
+    return loans;
+});
 builder.Services.AddSingleton<PricingService>();
 builder.Services.AddSingleton<KnowledgeSearch>();
 builder.Services.AddSingleton(_ => ComplaintData.Load(Path.Combine(options.RepoRoot, "docs", "baza-wiedzy", "dane", "reklamacje-2026.csv")));
