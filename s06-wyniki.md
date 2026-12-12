@@ -94,3 +94,15 @@ Odpowiedzią było, ze nie, bo jest zaległy zwrot
   ]
 }
 ```
+
+## R4. AI w Twoim zespole
+
+W rekturacjach technicznych jako assesor poza standardowym sprawdzaniem wiedzy muszę zdecydowanie bardziej skupiać się na zachowaniu kandydata, ustawieniu kamery itp pod kątem tego czy korzysta z AI podczas rozmowy technicznej. Bardzo utrudniło to prowadzenie rozmów, bo trudno jest tak naprawdę zweryfikowac czy ktoś ma odpalonego AI toola nawet w trakcie udostępniania ekranu.
+
+W projekcie początkowo nie było a takiego parcia - mozna było korzystać z Copilota, ale nie trzeba było.  
+Potem pojawił się Claude i znowu mozna bylo z niego korzystac, ale nie trzeba bylo.  
+W miedzyczasie zewnetrzna firma przygotowywala marketplace ze skillami i calym workflow, ktore okazalo sie totalnie nietrafione w naszym przypadku, wiec temat trochę się zakończył. No a ostatnio dowiedzieliśmy się, ze góra mierzy czy uzywamy AI na podstawie tego czy PRki są "Co-authored by Clade" i jak nie ma tego wpisu, to znaczy, ze nie uzywamy AI. Takze właściwie w ciągu kilku ostatnich mięsiecy przeszliśmy od "mozecie korzystać z AI" do "musicie korzystac z AI i rozliczymy Was kazdej nie-AIowej PRki".
+
+Tempo pracy na pewno trochę przyspieszyło, ale nie jakoś drastycznie, bo jednak weryfikacja co AI zrobił zajmuje czas, nikt się nie podpisze pod zmianami jak nie będzie ich rozumiał albo nie będą się podobać.
+
+Jedna rzecz której się obawiam, to ze dla góry przestanie (a moze juz przestalo) być istotne czy generalnie jakosc kodu/projektu jest dobra a jedyne co będzie się liczyć to procentowe uzycie AI przez zespoly i szybkosc dowozenia rozwiazan kosztem jakosci
