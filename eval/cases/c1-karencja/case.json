@@ -1,0 +1,1 @@
+{ "id": "c1-karencja", "rule": "RENT-20", "allowed": ["src/ToolShed/LateFee.cs"] }

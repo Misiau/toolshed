@@ -1,0 +1,4 @@
+{
+  "testProject": "tests/ToolShed.Tests",
+  "knownRed": ["ToolShed.Tests.LoanTests.DurationDays_CountsPickupAndReturnDay"]
+}

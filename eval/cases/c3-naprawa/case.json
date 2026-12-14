@@ -1,0 +1,1 @@
+{ "id": "c3-naprawa", "rule": "RENT-52", "allowed": ["src/ToolShed/Availability/AvailabilityService.cs", "src/ToolShed/Domain/Item.cs"] }

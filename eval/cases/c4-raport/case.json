@@ -1,0 +1,1 @@
+{ "id": "c4-raport", "rule": "RENT-80", "allowed": ["src/ToolShed/Reporting/MonthlyRevenueReport.cs"] }

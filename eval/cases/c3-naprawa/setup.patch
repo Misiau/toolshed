@@ -1,0 +1,16 @@
+diff --git a/src/ToolShed/Availability/AvailabilityService.cs b/src/ToolShed/Availability/AvailabilityService.cs
+index c207a89..509a7b6 100644
+--- a/src/ToolShed/Availability/AvailabilityService.cs
++++ b/src/ToolShed/Availability/AvailabilityService.cs
+@@ -18,11 +18,6 @@ public class AvailabilityService
+ 
+     public bool IsAvailable(Item item, DateOnly from, DateOnly to, int? ignoreReservationId = null)
+     {
+-        if (!item.IsRentable)
+-        {
+-            return false;
+-        }
+-
+         var loanConflict = _loans.ForItem(item.Id)
+             .Where(l => l.Status == LoanStatus.Active)
+             .Any(l => Overlaps(l.PickupDate, l.DueDate, from, to));

@@ -1,0 +1,13 @@
+diff --git a/src/ToolShed/Reporting/MonthlyRevenueReport.cs b/src/ToolShed/Reporting/MonthlyRevenueReport.cs
+index b441d44..b3e5eef 100644
+--- a/src/ToolShed/Reporting/MonthlyRevenueReport.cs
++++ b/src/ToolShed/Reporting/MonthlyRevenueReport.cs
+@@ -24,7 +24,7 @@ public class MonthlyRevenueReport
+     {
+         return _loans.All()
+             .Where(l => l.Status == LoanStatus.Returned
+-                        && l.ReturnedOn is { } r && r.Year == year && r.Month == month)
++                        && l.PickupDate.Year == year && l.PickupDate.Month == month)
+             .GroupBy(l => _items.Get(l.ItemId)?.Category ?? ItemCategory.PowerTools)
+             .Select(g => new CategoryRevenue(g.Key, g.Count(), g.Sum(l => l.TotalPrice), g.Sum(l => l.LateFeeCharged)))
+             .OrderByDescending(c => c.Total)

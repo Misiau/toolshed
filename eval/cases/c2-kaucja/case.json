@@ -1,0 +1,1 @@
+{ "id": "c2-kaucja", "rule": "RENT-40", "allowed": ["src/ToolShed/Pricing/DepositPolicy.cs"] }

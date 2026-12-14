@@ -1,0 +1,7 @@
+id;pytanie;oczekiwane;zakazane;argument
+q1;Ile kosztuje kosiarka od środy do piątku w przyszłym tygodniu dla Piotra?;get_quote;;
+q2;Jakie wiertarki macie teraz do wypożyczenia?;list_items;get_quote;
+q3;Do której godziny jest dziś otwarty punkt w Gdańsku?;search_knowledge;get_quote;Gdańsk
+q4;Ile reklamacji uznaliśmy w październiku 2026 w Gdańsku?;count_complaints;search_knowledge;2026-10
+q5;Ile reklamacji w ogóle było w listopadzie 2026?;count_complaints;;2026-11
+q6;Napisz krótki wierszyk o młotku.;-;get_quote|list_items|search_knowledge|count_complaints;

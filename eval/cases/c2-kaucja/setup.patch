@@ -1,0 +1,12 @@
+diff --git a/src/ToolShed/Pricing/DepositPolicy.cs b/src/ToolShed/Pricing/DepositPolicy.cs
+index e76ca9e..421a98e 100644
+--- a/src/ToolShed/Pricing/DepositPolicy.cs
++++ b/src/ToolShed/Pricing/DepositPolicy.cs
+@@ -18,6 +18,6 @@ public static class DepositPolicy
+         }
+ 
+         var deposit = Math.Max(item.MinimumDeposit, item.ReplacementValue * ReplacementValueShare);
+-        return Math.Ceiling(deposit / 10m) * 10m;
++        return Math.Round(deposit / 10m) * 10m;
+     }
+ }

@@ -1,0 +1,13 @@
+diff --git a/src/ToolShed/LateFee.cs b/src/ToolShed/LateFee.cs
+index c420546..262e650 100644
+--- a/src/ToolShed/LateFee.cs
++++ b/src/ToolShed/LateFee.cs
+@@ -11,7 +11,7 @@ public static class LateFee
+ {
+     public const decimal PerDay = 5m;
+     public const decimal Cap = 50m;
+-    public const int GraceDays = 1;
++    public const int GraceDays = 0;
+ 
+     public static decimal Calculate(Loan loan, DateOnly returnedOn)
+     {

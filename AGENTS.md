@@ -3,6 +3,7 @@
 Wypożyczalnia sprzętu. Biblioteka .NET 8 (`src/ToolShed`) i testy xUnit (`tests/ToolShed.Tests`).
 Własna pętla agenta (S05): `src/ToolShed.Agent` + `tests/ToolShed.Agent.Tests` (testy z atrapą modelu, bez sieci). Klucz Gemini tylko w zmiennej `GEMINI_API_KEY`, nigdy w plikach.
 RAG (S05): `src/ToolShed.Rag`. Serwer MCP (S06): `src/ToolShed.Mcp`; w kodzie serwera nic nie pisze na stdout (stdout należy do protokołu MCP), logi tylko na stderr.
+Eval agenta (S07): `eval/` (przypadki, ukryte testy, skrypty). Nie zmieniaj plików w `eval/cases/`.
 Mapa kodu: `docs/architektura.md`. Reguły biznesowe RENT-xx: `docs/regulamin.md` (źródło prawdy).
 
 ## Polecenia
