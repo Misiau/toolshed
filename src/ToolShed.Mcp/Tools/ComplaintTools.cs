@@ -1,4 +1,6 @@
 using System.ComponentModel;
+using System.Globalization;
+using ModelContextProtocol;
 using ModelContextProtocol.Server;
 
 namespace ToolShed.Mcp.Tools;
@@ -11,22 +13,28 @@ namespace ToolShed.Mcp.Tools;
 [McpServerToolType]
 public static class ComplaintTools
 {
-    // TODO R2: dopisz opis: kiedy model ma użyć narzędzia, co zwraca, jakie wartości przyjmują filtry.
-    // Testy: tests/ToolShed.Mcp.Tests/Todo_CountComplaintsTests.cs (czerwone, dopóki nie zrobisz zadania).
     [McpServerTool(Name = "count_complaints", ReadOnly = true)]
-    [Description("TODO")]
+    [Description("Policz reklamacje z lokalnego rejestru dla wskazanego miesiąca, gdy pytanie wymaga dokładnej liczby zamiast wyszukiwania opisów. Zwraca łączną liczbę oraz podział według typu; opcjonalnie zawęża wynik do punktu i statusu. Miesiąc podaj jako RRRR-MM, status: uznana, odrzucona albo w toku.")]
     public static ComplaintCount CountComplaints(
         ComplaintData data,
         [Description("Miesiąc RRRR-MM, np. 2026-10.")] string month,
         [Description("Opcjonalnie: punkt (miasto), np. Gdańsk.")] string? point = null,
         [Description("Opcjonalnie: status: uznana, odrzucona, w toku.")] string? status = null)
     {
-        // TODO R2:
-        // 1. Sprawdź format miesiąca; zły format = McpException z czytelnym komunikatem (model go zobaczy i poprawi wywołanie).
-        // 2. Policz wiersze z danego miesiąca, z filtrami point i status (wielkość liter bez znaczenia).
-        // 3. Zwróć liczbę i podział według typu reklamacji.
-        throw new NotImplementedException("TODO R2: count_complaints");
+        if (!DateOnly.TryParseExact(month, "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedMonth))
+            throw new McpException($"Miesiąc „{month}” ma nieprawidłowy format. Użyj RRRR-MM, np. 2026-10.");
+
+        var matches = data.Rows.Where(row =>
+            row.Date.Year == parsedMonth.Year && row.Date.Month == parsedMonth.Month &&
+            (string.IsNullOrWhiteSpace(point) || string.Equals(row.Point, point.Trim(), StringComparison.OrdinalIgnoreCase)) &&
+            (string.IsNullOrWhiteSpace(status) || string.Equals(row.Status, status.Trim(), StringComparison.OrdinalIgnoreCase))).ToList();
+        var byType = matches.GroupBy(row => row.Type, StringComparer.OrdinalIgnoreCase)
+            .OrderBy(group => group.Key, StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(group => group.Key, group => group.Count(), StringComparer.OrdinalIgnoreCase);
+
+        return new ComplaintCount(month, point, status, matches.Count, byType);
     }
 }
 
 public sealed record ComplaintCount(string Month, string? Point, string? Status, int Count, IReadOnlyDictionary<string, int> ByType);
+
